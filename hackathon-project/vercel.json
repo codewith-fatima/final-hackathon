@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "backend": {
+      "root": "hackathon-project/backend",
+      "framework": "express"
+    },
+    "client": {
+      "root": "hackathon-project/client",
+      "framework": "vite"
+    },
+    "frontend": {
+      "root": "hackathon-project/frontend",
+      "framework": "vite"
+    },
+    "server": {
+      "root": "hackathon-project/server",
+      "framework": "express"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "client"
+      }
+    }
+  ]
+}
